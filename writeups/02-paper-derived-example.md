@@ -4,6 +4,8 @@
 
 This example reproduces a paper-linked DBridge security run: RQ4 Stored XSS analysis for JavaQuarkBBS. The PLDI paper reports in Section 6.4 / Table 3 that DBridge identified 19 Stored XSS findings for JavaQuarkBBS and that all 19 were verified by the paper authors.
 
+For a concise source trail for those counts, see the Section 6.4 / Table 3 discussion in `docs/paper-summary.md` and the retained paper source recorded in `.agent-artifacts/research/source-inventory.md`.
+
 The run used the DBridge Docker artifact already loaded as `dbridge:v1` and the existing `dbridge-m0` container from M0.
 
 Evidence:

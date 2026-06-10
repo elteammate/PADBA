@@ -4,6 +4,8 @@
 
 This run uses DBridge's RQ4 HBAC analysis on SpringBlog, a real-world blogging application from the PLDI paper evaluation. The paper's Section 6.4.2 describes an HBAC case study in SpringBlog, and Table 3 reports 3 identified HBAC paths with 2 verified by the paper/artifact authors.
 
+For a concise source trail for those counts, see the Section 6.4 / Table 3 summary in `docs/paper-summary.md` and the retained paper source recorded in `.agent-artifacts/research/source-inventory.md`.
+
 Evidence:
 
 - Run ledger: `.agent-artifacts/runs/m2-real-or-realistic.md`
@@ -76,4 +78,3 @@ The run uses the artifact's preconfigured SpringBlog input and leakage model. St
 - Input snapshot: `.agent-artifacts/evidence/m2/springblog-hbac/input/rq4/`
 - Output snapshot: `.agent-artifacts/evidence/m2/springblog-hbac/output/rq4-hbac/`
 - Key output copy: `.agent-artifacts/evidence/m2/springblog-hbac/SpringBlog-row-leakage-pta-expected.txt`
-

@@ -2,7 +2,7 @@
 
 ## Setup
 
-This run uses the bundled `/pldi25/example` app from the DBridge Docker artifact, but switches from the M0 Stored XSS mode to HBAC/leakage mode. It reuses the processed sample JAR:
+This run is an additional analysis over the same bundled `/pldi25/example` sample app used in M0, not a separate artificial application. It switches from the M0 Stored XSS mode to HBAC/leakage mode and reuses the processed sample JAR:
 
 ```bash
 /pldi25/example/target/example.jar
