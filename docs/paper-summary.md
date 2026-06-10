@@ -41,13 +41,13 @@ DB-Micro has 824 cases and ground-truth JSON for runtime Java-to-database value 
 
 For real-world value-flow evaluation, the authors selected 10 Java web apps from GitHub, covering blogs, e-commerce, CMS, and other domains. They expanded tests to collect dynamic flows between meaningful request parameters and response variables, then compared static flows against those dynamic flows for recall and precision (Section 6.2, pp. 204:16-204:18). The paper reports average recall of 90% and precision of 75%.
 
-For RQ4 security, the paper reports 136 identified Stored XSS paths with 34 verified real vulnerabilities, and 8 HBAC paths with 3 verified vulnerabilities. Table 3 reports JavaQuarkBBS at 19 Stored XSS identified and 19 verified; this is the M1 reproduced example (Section 6.4, Table 3, pp. 204:19-204:20).
+For RQ4 security, the paper reports 136 identified Stored XSS paths with 34 real vulnerabilities verified by the paper authors, and 8 HBAC paths with 3 author-verified vulnerabilities. Table 3 reports JavaQuarkBBS at 19 Stored XSS paths identified and 19 verified by the paper authors; this is the M1 reproduced example (Section 6.4, Table 3, pp. 204:19-204:20).
 
 ## Key Results Relevant To Vulnerability Finding
 
 DBridge's main vulnerability-finding value is that it can connect source-to-sink paths through database persistence and retrieval. Stored XSS and HBAC are both second-order patterns: the dangerous flow is not just within one request handler, but through the database and later request/response behavior (Sections 2.1 and 6.4, pp. 204:3-204:5 and 204:19-204:20).
 
-The JavaQuarkBBS RQ4 result is a concrete paper-linked example. The paper reports 19 identified and 19 verified Stored XSS paths for JavaQuarkBBS. The artifact command `./dbridge rq4 --run xss --app JavaQuarkBBS` reproduced an output file headed `Detected 19 taint path(s):`, matching the paper/artifact summary count. This reproduces the static-analysis result count, not the separate browser exploit validation.
+The JavaQuarkBBS RQ4 result is a concrete paper-linked example. The paper reports 19 identified Stored XSS paths for JavaQuarkBBS, with 19 verified by the paper authors. The artifact command `./dbridge rq4 --run xss --app JavaQuarkBBS` reproduced an output file headed `Detected 19 taint path(s):`, matching the static path count in the paper/artifact summary. This reproduces the static-analysis result count, not the authors' separate browser/exploit validation.
 
 ## Limitations
 
@@ -63,4 +63,3 @@ The paper states DBridge is sound only with respect to the primitives it handles
 ## Reproduction Notes
 
 The artifact packages DBridge as Docker image `dbridge:v1`. The M1 run reused the loaded image and existing `dbridge-m0` container, ran the RQ4 JavaQuarkBBS XSS JUnit-backed command, and saved raw logs under `.agent-artifacts/evidence/m1/`.
-

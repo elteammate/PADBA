@@ -2,7 +2,7 @@
 
 ## Setup
 
-This example reproduces a paper-linked DBridge security run: RQ4 Stored XSS analysis for JavaQuarkBBS. The PLDI paper reports in Section 6.4 / Table 3 that DBridge identified 19 Stored XSS findings for JavaQuarkBBS and that all 19 were verified by the authors.
+This example reproduces a paper-linked DBridge security run: RQ4 Stored XSS analysis for JavaQuarkBBS. The PLDI paper reports in Section 6.4 / Table 3 that DBridge identified 19 Stored XSS findings for JavaQuarkBBS and that all 19 were verified by the paper authors.
 
 The run used the DBridge Docker artifact already loaded as `dbridge:v1` and the existing `dbridge-m0` container from M0.
 
@@ -72,7 +72,7 @@ The RQ4 summary printer also reported:
 JavaQuarkBBS            19         19
 ```
 
-under the XSS columns `#identified` and `#verified`.
+under the XSS columns `#identified` and `#verified`; the `#verified` column is the paper/artifact authors' validation result, not a new browser/exploit validation performed in this run.
 
 ## Vulnerability Interpretation
 
@@ -82,13 +82,13 @@ Paper connection: this matches the paper's Table 3 count for JavaQuarkBBS Stored
 
 What was reproduced: the static DBridge RQ4 result for JavaQuarkBBS, including the 19 reported paths and the artifact's printed summary count.
 
-What was not reproduced: browser-level exploit execution, deployment of JavaQuarkBBS, or independent validation of each path as executable JavaScript. The paper says the authors verified these 19; this M1 run confirms the artifact can regenerate the static analysis output that supports that claim.
+What was not reproduced: browser-level exploit execution, deployment of JavaQuarkBBS, or independent validation of each path as executable JavaScript. The paper says the authors verified these 19; this M1 run confirms the artifact can regenerate the static analysis output associated with that author-validated paper row.
 
 ## Limitations
 
 The run relies on the artifact's preconfigured JavaQuarkBBS input and taint model. The output is static-analysis evidence, so a security engineer should still inspect route reachability, authentication, sanitization, output encoding, and actual rendering context before making an independent vulnerability claim.
 
-The paper also notes Stored XSS false positives can arise from imprecise sink selection and lack of front-end page analysis. That limitation is less severe for this specific paper row because the authors report all 19 JavaQuarkBBS paths verified, but this reproduction did not redo that manual/exploit validation.
+The paper also notes Stored XSS false positives can arise from imprecise sink selection and lack of front-end page analysis. That limitation is less severe for this specific paper row because the authors report all 19 JavaQuarkBBS paths as verified, but this reproduction did not redo that manual/exploit validation.
 
 ## Evidence
 
@@ -98,4 +98,3 @@ The paper also notes Stored XSS false positives can arise from imprecise sink se
 - RQ4 summary output: `.agent-artifacts/evidence/m1/rq4-print-result.log`
 - Input snapshot: `.agent-artifacts/evidence/m1/input/rq4/`
 - Output snapshot: `.agent-artifacts/evidence/m1/output/rq4-static/`
-
