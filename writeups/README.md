@@ -20,6 +20,10 @@ This directory collects evidence-backed examples for the PLDI 2025 DBridge artif
    - Reproduces the paper/artifact RQ4 SpringBlog HBAC static result.
    - DBridge reports 3 HBAC/leakage flows. The paper/artifact authors report 2 verified; this work did not independently replay HTTP exploits.
 
+5. [External Open Source Callicoder Easy Notes](./05-external-open-source-example.md)
+   - Tries DBridge on a real Spring Boot + Spring Data JPA REST repository not included in the paper examples.
+   - Shows successful endpoint, repository-injection, and SQL modeling after documented compatibility shims; no XSS finding is claimed for the REST JSON surface.
+
 ## Supporting Documents
 
 - [Paper summary](../docs/paper-summary.md): concise technical summary of DBridge's method, evaluation, vulnerability classes, and limitations.
@@ -51,4 +55,3 @@ docker exec dbridge-m0 bash -lc 'cd /pldi25 && ./process-fatjar.sh /pldi25/examp
 Each writeup separates observed DBridge output from security interpretation. A DBridge taint path is static evidence that a source can reach a sink through Java/database interactions. It is not, by itself, proof of exploitability. For real applications, a reviewer should still verify route reachability, authentication and authorization checks, sanitization or output encoding, front-end rendering behavior, and whether the sink is actually public or security-sensitive.
 
 The paper/artifact author verification counts are cited as paper context. This workspace reproduced static tool outputs and recorded evidence; it did not independently validate browser JavaScript execution or HTTP access-control exploits.
-
