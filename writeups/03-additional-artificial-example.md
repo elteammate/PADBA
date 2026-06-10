@@ -48,7 +48,7 @@ The transcript also shows DBridge modeled SQL over the `ARTICLE` table, includin
 
 Observed fact: the tool reports that a modeled confidential value from `Transfer.genSecrete()` can flow into a persisted `Article`, be retrieved later, and reach the configured sink.
 
-Practical meaning: this is the shape of a broken-access-control or leakage finding. A private value can cross a database boundary and reach code that exposes it. In a real application, this kind of report would direct a reviewer to check authorization conditions around the retrieval route and whether the sink is public or lower-confidentiality.
+Practical meaning: this is the shape of a broken-access-control or leakage finding. A private value can cross a database boundary and reach a configured sink or potential exposure point. In a real application, this kind of report would direct a reviewer to check authorization conditions around the retrieval route and whether the sink is public or lower-confidentiality.
 
 ## Limitations
 
@@ -60,4 +60,3 @@ This is an artificial example. `Transfer.genSecrete()` and `Transfer.sink(Object
 - Input snapshot: `.agent-artifacts/evidence/m2/artificial-hbac/input/`
 - Output snapshot: `.agent-artifacts/evidence/m2/artificial-hbac/output/reuse-dir/`
 - Key output copy: `.agent-artifacts/evidence/m2/artificial-hbac/example-hbac-m2-pta-expected.txt`
-
